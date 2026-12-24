@@ -12,8 +12,7 @@
     :root {
       --navy-dark: #132247;
       --navy-primary: #1e3a8a;
-      --text-muted: #64748b;
-      --bg-body: #ffffff;
+      --text-muted: #334155;
     }
 
     * {
@@ -23,34 +22,49 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-body {
-      /* Background luar untuk tampilan layar komputer/laptop */
-      background-image: 
-        linear-gradient(rgba(15, 23, 42, 0.5), rgba(15, 23, 42, 0.5)),
-        url('background.jpg');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
+    body {
+      background: linear-gradient(150deg, #dde8bd 0%, #d3e2a6 55%, #c5d996 100%);
       display: flex;
       justify-content: center;
       min-height: 100vh;
     }
 
-    /* Container utama dashboard (tampilan HP & tengah layar) */
+    /* Container utama dashboard */
     .app-container {
       width: 100%;
       max-width: 480px;
-      /* Background gambar dengan lapisan putih transparan agar teks tetap jelas */
-      background-image: 
-        linear-gradient(rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.78)),
-        url('background.jpg');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
+      background: linear-gradient(155deg, #e2edc4 0%, #d6e4ac 45%, #cde09c 100%);
       min-height: 100vh;
       position: relative;
       padding: 20px 20px 95px 20px;
-      box-shadow: 0 0 25px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.08);
+      overflow-x: hidden;
+    }
+
+    /* Konten di atas lengkungan background */
+    .header,
+    .view-section {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Background Wave Dekoratif */
+    .bg-wave {
+      position: fixed;
+      bottom: 54px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: 185px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .bg-wave svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     /* Header & Logo */
@@ -91,7 +105,7 @@ body {
     .section-title {
       font-size: 14px;
       font-weight: 800;
-      color: #1e293b;
+      color: var(--navy-dark);
       text-transform: uppercase;
       letter-spacing: 0.3px;
       margin-bottom: 12px;
@@ -160,7 +174,7 @@ body {
       align-items: center;
       justify-content: center;
       text-align: center;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
       min-height: 138px;
     }
 
@@ -192,12 +206,12 @@ body {
 
     /* Kartu Jam Digital */
     .clock-card {
-      background-color: #eff6ff;
+      background-color: rgba(239, 246, 255, 0.95);
       border: 1px solid #dbeafe;
       border-radius: 20px;
       padding: 22px 20px;
       text-align: center;
-      box-shadow: 0 6px 18px rgba(30, 58, 138, 0.05);
+      box-shadow: 0 6px 18px rgba(30, 58, 138, 0.08);
       margin-bottom: 18px;
     }
 
@@ -227,7 +241,8 @@ body {
     .last-update {
       text-align: center;
       font-size: 13px;
-      color: #64748b;
+      color: var(--text-muted);
+      font-weight: 500;
       margin-bottom: 10px;
     }
 
@@ -240,11 +255,11 @@ body {
     }
 
     .chart-card {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.96);
       border: 1px solid #e2e8f0;
       border-radius: 20px;
       padding: 16px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
       margin-bottom: 18px;
     }
 
@@ -257,7 +272,7 @@ body {
       width: 100%;
       max-width: 480px;
       background-color: #ffffff;
-      border-top: 1px solid #e2e8f0;
+      border-top: none;
       display: flex;
       justify-content: space-around;
       padding: 10px 0 12px 0;
@@ -293,10 +308,20 @@ body {
 <body>
 
   <div class="app-container">
+    <!-- Background Wave Dekoratif -->
+    <div class="bg-wave">
+      <svg viewBox="0 0 400 180" preserveAspectRatio="none">
+        <path d="M 0,10 C 130,105 270,155 400,115 L 400,180 L 0,180 Z" fill="#ffffff" />
+        <path d="M 0,28 C 130,120 275,163 400,121 L 400,180 L 0,180 Z" fill="#d3e2a7" />
+        <path d="M 0,48 C 135,134 280,170 400,126 L 400,180 L 0,180 Z" fill="#ffffff" />
+        <path d="M 0,62 C 140,142 285,175 400,131 L 400,180 L 0,180 Z" fill="#b2d3bc" />
+        <path d="M 0,135 C 140,175 290,180 400,134 L 400,180 L 0,180 Z" fill="#ffffff" />
+      </svg>
+    </div>
+
     <!-- Header Logo & Judul -->
     <div class="header">
       <div class="logo-wrapper">
-        <!-- Letakkan file logo.png di folder GitHub yang sama, atau ganti src dengan URL logo Anda -->
         <img src="logo.png" alt="Logo Meka Mapansa" onerror="this.style.display='none'; document.getElementById('fallback-logo').style.display='block';">
         <svg id="fallback-logo" style="display:none; width:72px; height:72px; fill:#1e3a8a;" viewBox="0 0 24 24">
           <path d="M12 15.5A3.5 3.5 0 0 1 8.5 12A3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5a3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97c0-.33-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1c0 .33.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.66Z"/>
@@ -407,13 +432,13 @@ body {
 
     // GANTI DENGAN KONFIGURASI FIREBASE MILIK ANDA
     const firebaseConfig = {
-      apiKey: "AIzaSyCLbpCZSIsCnvmFH_mE-hC4n3QO_xbTwfs",
-      authDomain: "monitoring-suhu-esp32-5180f.firebaseapp.com",
-      databaseURL: "https://monitoring-suhu-esp32-5180f-default-rtdb.firebaseio.com",
-      projectId: "monitoring-suhu-esp32-5180f",
-      storageBucket: "monitoring-suhu-esp32-5180f.firebasestorage.app",
-      messagingSenderId: "7689461155",
-      appId: "1:7689461155:web:79b89ad57f722f86a50e16"
+      apiKey: "API_KEY_ANDA",
+      authDomain: "PROJECT_ID.firebaseapp.com",
+      databaseURL: "https://meka-mapansa-iot-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "PROJECT_ID",
+      storageBucket: "PROJECT_ID.appspot.com",
+      messagingSenderId: "SENDER_ID",
+      appId: "APP_ID"
     };
 
     const app = initializeApp(firebaseConfig);
@@ -431,13 +456,11 @@ body {
       document.getElementById('suhu-val').textContent = `${suhu.toFixed(1)} °C`;
       document.getElementById('hum-val').textContent = `${hum.toFixed(1)} %`;
 
-      // Status suhu otomatis
       let statusTeks = "Normal";
       if (suhu < 22) statusTeks = "Dingin / Sejuk";
       else if (suhu > 32) statusTeks = "Panas / Tinggi";
       document.getElementById('suhu-status').textContent = `Status: ${statusTeks}`;
 
-      // Waktu update terakhir
       if (data.timestamp) {
         const tgl = new Date(data.timestamp);
         const jamStr = tgl.toLocaleTimeString('id-ID', { hour12: false });
