@@ -29,7 +29,6 @@
       min-height: 100vh;
     }
 
-    /* Container utama dashboard */
     .app-container {
       width: 100%;
       max-width: 480px;
@@ -41,7 +40,6 @@
       overflow-x: hidden;
     }
 
-    /* Konten di atas lengkungan background */
     .header,
     .view-section {
       position: relative;
@@ -70,12 +68,12 @@
     /* Header & Logo */
     .header {
       text-align: center;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .logo-wrapper {
-      width: 90px;
-      height: 90px;
+      width: 88px;
+      height: 88px;
       margin: 0 auto 10px auto;
       display: flex;
       align-items: center;
@@ -100,6 +98,19 @@
       font-size: 14px;
       color: var(--text-muted);
       font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .id-pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--navy-primary);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(30, 58, 138, 0.15);
+      cursor: pointer;
     }
 
     .section-title {
@@ -125,7 +136,7 @@
       justify-content: space-between;
       align-items: center;
       box-shadow: 0 10px 25px rgba(37, 99, 235, 0.22);
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .temp-info .label {
@@ -209,10 +220,10 @@
       background-color: rgba(239, 246, 255, 0.95);
       border: 1px solid #dbeafe;
       border-radius: 20px;
-      padding: 22px 20px;
+      padding: 20px;
       text-align: center;
       box-shadow: 0 6px 18px rgba(30, 58, 138, 0.08);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .clock-card .clock-title {
@@ -263,7 +274,7 @@
       margin-bottom: 18px;
     }
 
-    /* Bottom Navigation */
+    /* Bottom Navigation (3 Ikon Sejajar) */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -275,11 +286,12 @@
       border-top: none;
       display: flex;
       justify-content: space-around;
-      padding: 10px 0 12px 0;
+      padding: 10px 6px 12px 6px;
       z-index: 100;
     }
 
     .nav-item {
+      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -290,7 +302,7 @@
       color: #64748b;
       font-size: 12px;
       font-weight: 600;
-      padding: 4px 20px;
+      padding: 4px 6px;
     }
 
     .nav-item.active {
@@ -302,6 +314,132 @@
       width: 22px;
       height: 22px;
       fill: currentColor;
+    }
+
+    /* Modal Pengaturan Melayang */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 250;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 22px 20px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.28);
+      animation: popUp 0.22s ease-out;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-desc {
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .modal-input-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .modal-input-group input {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy-dark);
+      outline: none;
+      margin-bottom: 16px;
+    }
+
+    .modal-input-group input:focus {
+      border-color: #2563eb;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      padding: 11px;
+      background: linear-gradient(110deg, #1d4ed8, #2563eb);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      padding: 11px 16px;
+      background: #f1f5f9;
+      color: #334155;
+      border: none;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes popUp {
+      from { opacity: 0; transform: scale(0.92) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
   </style>
 </head>
@@ -323,19 +461,19 @@
     <div class="header">
       <div class="logo-wrapper">
         <img src="logo.png" alt="Logo Meka Mapansa" onerror="this.style.display='none'; document.getElementById('fallback-logo').style.display='block';">
-        <svg id="fallback-logo" style="display:none; width:72px; height:72px; fill:#1e3a8a;" viewBox="0 0 24 24">
+        <svg id="fallback-logo" style="display:none; width:68px; height:68px; fill:#1e3a8a;" viewBox="0 0 24 24">
           <path d="M12 15.5A3.5 3.5 0 0 1 8.5 12A3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5a3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97c0-.33-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1c0 .33.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.66Z"/>
         </svg>
       </div>
       <h1>MEKATRONIKA MAPANSA</h1>
       <p>MAN 1 Pandeglang</p>
+      <span class="id-pill" id="active-id-badge" onclick="openSettings()">ID Alat: siswa1</span>
     </div>
 
     <!-- TAB 1: MONITORING -->
     <div id="view-monitoring" class="view-section active">
       <div class="section-title center-title">MONITORING SUHU DAN KELEMBABAN</div>
 
-      <!-- Kartu Suhu -->
       <div class="temp-card">
         <div class="temp-info">
           <div class="label">SUHU</div>
@@ -349,7 +487,6 @@
         </div>
       </div>
 
-      <!-- Kartu Kelembaban -->
       <div class="section-title">KELEMBABAN</div>
       <div class="humidity-grid">
         <div class="hum-card">
@@ -366,7 +503,6 @@
         </div>
       </div>
 
-      <!-- Kartu Jam Digital -->
       <div class="clock-card">
         <div class="clock-title">JAM DIGITAL</div>
         <div class="clock-time" id="jam-digital">00:00:00</div>
@@ -382,28 +518,59 @@
       <div class="chart-card">
         <canvas id="sensorChart" height="260"></canvas>
       </div>
-      <p class="last-update">*Menampilkan 20 data riwayat terbaru dari ESP32</p>
+      <p class="last-update" id="chart-subtitle">*Menampilkan 20 data riwayat terbaru</p>
     </div>
 
-    <!-- Navigasi Bawah -->
+    <!-- Navigasi Bawah (3 Ikon Sejajar) -->
     <nav class="bottom-nav">
-      <button class="nav-item active" onclick="switchTab('monitoring', this)">
+      <button class="nav-item active" id="nav-monitoring" onclick="switchTab('monitoring', this)">
         <svg viewBox="0 0 24 24">
           <path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/>
         </svg>
         <span>Monitoring</span>
       </button>
-      <button class="nav-item" onclick="switchTab('grafik', this)">
+
+      <button class="nav-item" id="nav-grafik" onclick="switchTab('grafik', this)">
         <svg viewBox="0 0 24 24">
           <path d="M4 19h3v-7H4v7zm6 0h3V5h-3v14zm6 0h3v-4h-3v4z"/>
         </svg>
         <span>Grafik</span>
       </button>
+
+      <button class="nav-item" id="nav-settings" onclick="openSettings()">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 15.5A3.5 3.5 0 0 1 8.5 12A3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5a3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97c0-.33-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1c0 .33.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.66Z"/>
+        </svg>
+        <span>Pengaturan</span>
+      </button>
     </nav>
   </div>
 
-  <!-- Script Jam Digital & Navigasi Tab -->
+  <!-- MODAL PENGATURAN MELAYANG -->
+  <div class="modal-overlay" id="settings-modal" onclick="if(event.target === this) closeSettings()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">Pengaturan ID Siswa / Alat</div>
+        <button class="modal-close" type="button" onclick="closeSettings()">&times;</button>
+      </div>
+      <p class="modal-desc">
+        Masukkan ID unik milik Anda agar data sensor tidak tertukar dengan siswa lain. Pastikan sama dengan <b>idSiswa</b> pada kode ESP32 / Wokwi.
+      </p>
+      <div class="modal-input-group">
+        <label for="student-id-input">ID Siswa / Perangkat (tanpa spasi)</label>
+        <input type="text" id="student-id-input" placeholder="Contoh: siswa1, alya, kel02" autocomplete="off" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" type="button" onclick="closeSettings()">Batal</button>
+        <button class="btn-primary" id="btn-set-id" type="button">Simpan &amp; Hubungkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script Jam Digital, Tab & Modal Melayang -->
   <script>
+    let currentTab = 'monitoring';
+
     function updateClock() {
       const now = new Date();
       const jam = String(now.getHours()).padStart(2, '0');
@@ -418,57 +585,47 @@
     updateClock();
 
     window.switchTab = function(tabName, btnElement) {
+      currentTab = tabName;
       document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
       document.getElementById(`view-${tabName}`).classList.add('active');
       btnElement.classList.add('active');
     };
+
+    window.openSettings = function() {
+      document.getElementById('settings-modal').classList.add('open');
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      document.getElementById('nav-settings').classList.add('active');
+      setTimeout(() => document.getElementById('student-id-input').focus(), 100);
+    };
+
+    window.closeSettings = function() {
+      document.getElementById('settings-modal').classList.remove('open');
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      document.getElementById(`nav-${currentTab}`).classList.add('active');
+    };
   </script>
 
-  <!-- Script Firebase & Chart.js -->
+  <!-- Script Firebase, Multi-Siswa & Chart.js -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, onValue, query, limitToLast } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     // GANTI DENGAN KONFIGURASI FIREBASE MILIK ANDA
     const firebaseConfig = {
-      apiKey: "AIzaSyCLbpCZSIsCnvmFH_mE-hC4n3QO_xbTwfs",
+      apiKey: "API_KEY_ANDA",
       authDomain: "monitoring-suhu-esp32-5180f.firebaseapp.com",
       databaseURL: "https://monitoring-suhu-esp32-5180f-default-rtdb.firebaseio.com",
       projectId: "monitoring-suhu-esp32-5180f",
       storageBucket: "monitoring-suhu-esp32-5180f.firebasestorage.app",
-      messagingSenderId: "7689461155",
-      appId: "1:7689461155:web:79b89ad57f722f86a50e16"
+      messagingSenderId: "SENDER_ID",
+      appId: "APP_ID"
     };
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
-    // 1. Listener Data Realtime
-    const realtimeRef = ref(db, 'monitoring/realtime');
-    onValue(realtimeRef, (snapshot) => {
-      const data = snapshot.val();
-      if (!data) return;
-
-      const suhu = parseFloat(data.suhu);
-      const hum = parseFloat(data.kelembaban);
-
-      document.getElementById('suhu-val').textContent = `${suhu.toFixed(1)} °C`;
-      document.getElementById('hum-val').textContent = `${hum.toFixed(1)} %`;
-
-      let statusTeks = "Normal";
-      if (suhu < 22) statusTeks = "Dingin / Sejuk";
-      else if (suhu > 32) statusTeks = "Panas / Tinggi";
-      document.getElementById('suhu-status').textContent = `Status: ${statusTeks}`;
-
-      if (data.timestamp) {
-        const tgl = new Date(data.timestamp);
-        const jamStr = tgl.toLocaleTimeString('id-ID', { hour12: false });
-        document.getElementById('last-update').textContent = `*Update terakhir: ${jamStr} WIB`;
-      }
-    });
-
-    // 2. Listener Data Grafik (20 data terakhir)
+    // Inisialisasi Grafik
     const ctx = document.getElementById('sensorChart').getContext('2d');
     const sensorChart = new Chart(ctx, {
       type: 'line',
@@ -500,25 +657,96 @@
       }
     });
 
-    const historyQuery = query(ref(db, 'monitoring/history'), limitToLast(20));
-    onValue(historyQuery, (snapshot) => {
-      const labels = [];
-      const dataSuhu = [];
-      const dataHum = [];
+    function sanitizeId(raw) {
+      if (!raw) return '';
+      return raw.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+    }
 
-      snapshot.forEach((child) => {
-        const val = child.val();
-        const tgl = val.timestamp ? new Date(val.timestamp) : new Date();
-        labels.push(tgl.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }));
-        dataSuhu.push(val.suhu);
-        dataHum.push(val.kelembaban);
+    let unsubRealtime = null;
+    let unsubHistory = null;
+
+    function connectToStudent(studentId) {
+      if (unsubRealtime) unsubRealtime();
+      if (unsubHistory) unsubHistory();
+
+      document.getElementById('active-id-badge').textContent = `ID Alat: ${studentId}`;
+      document.getElementById('student-id-input').value = studentId;
+      document.getElementById('chart-subtitle').textContent = `*Menampilkan 20 data riwayat terbaru (${studentId})`;
+
+      document.getElementById('suhu-val').textContent = '--.- °C';
+      document.getElementById('hum-val').textContent = '--.- %';
+      document.getElementById('suhu-status').textContent = `Status: Menunggu sensor (${studentId})...`;
+      document.getElementById('last-update').textContent = '*Update terakhir: Menunggu data...';
+      sensorChart.data.labels = [];
+      sensorChart.data.datasets[0].data = [];
+      sensorChart.data.datasets[1].data = [];
+      sensorChart.update();
+
+      const realtimeRef = ref(db, `monitoring/${studentId}/realtime`);
+      unsubRealtime = onValue(realtimeRef, (snapshot) => {
+        const data = snapshot.val();
+        if (!data) return;
+
+        const suhu = parseFloat(data.suhu);
+        const hum = parseFloat(data.kelembaban);
+
+        document.getElementById('suhu-val').textContent = `${suhu.toFixed(1)} °C`;
+        document.getElementById('hum-val').textContent = `${hum.toFixed(1)} %`;
+
+        let statusTeks = "Normal";
+        if (suhu < 22) statusTeks = "Dingin / Sejuk";
+        else if (suhu > 32) statusTeks = "Panas / Tinggi";
+        document.getElementById('suhu-status').textContent = `Status: ${statusTeks}`;
+
+        if (data.timestamp) {
+          const tgl = new Date(data.timestamp);
+          const jamStr = tgl.toLocaleTimeString('id-ID', { hour12: false });
+          document.getElementById('last-update').textContent = `*Update terakhir: ${jamStr} WIB`;
+        }
       });
 
-      sensorChart.data.labels = labels;
-      sensorChart.data.datasets[0].data = dataSuhu;
-      sensorChart.data.datasets[1].data = dataHum;
-      sensorChart.update();
+      const historyQuery = query(ref(db, `monitoring/${studentId}/history`), limitToLast(20));
+      unsubHistory = onValue(historyQuery, (snapshot) => {
+        const labels = [];
+        const dataSuhu = [];
+        const dataHum = [];
+
+        snapshot.forEach((child) => {
+          const val = child.val();
+          const tgl = val.timestamp ? new Date(val.timestamp) : new Date();
+          labels.push(tgl.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }));
+          dataSuhu.push(val.suhu);
+          dataHum.push(val.kelembaban);
+        });
+
+        sensorChart.data.labels = labels;
+        sensorChart.data.datasets[0].data = dataSuhu;
+        sensorChart.data.datasets[1].data = dataHum;
+        sensorChart.update();
+      });
+    }
+
+    function applyStudentId() {
+      const inputEl = document.getElementById('student-id-input');
+      const newId = sanitizeId(inputEl.value);
+      if (!newId) {
+        alert('Masukkan ID Siswa terlebih dahulu (huruf/angka tanpa spasi).');
+        return;
+      }
+      localStorage.setItem('meka_student_id', newId);
+      window.history.replaceState(null, '', `?id=${newId}`);
+      connectToStudent(newId);
+      window.closeSettings();
+    }
+
+    document.getElementById('btn-set-id').addEventListener('click', applyStudentId);
+    document.getElementById('student-id-input').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') applyStudentId();
     });
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialId = sanitizeId(urlParams.get('id')) || localStorage.getItem('meka_student_id') || 'siswa1';
+    connectToStudent(initialId);
   </script>
 </body>
 </html>
